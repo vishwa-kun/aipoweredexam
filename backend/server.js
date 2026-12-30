@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
@@ -37,9 +39,25 @@ app.use('/api/interviews', interviewRoutes);
 app.use('/api/trainer', trainerRoutes);
 app.use('/api/readiness', readinessRoutes);
 
-app.use((req, res) => {
+app.use('/api', (req, res) => {
   res.status(404).json({ message: 'API route not found' });
 });
+
+// Serve React frontend production build when available (e.g. inside Docker)
+const publicDir = path.join(__dirname, 'public');
+const frontendDistDir = path.join(__dirname, '..', 'frontend', 'dist');
+const staticDir = fs.existsSync(publicDir)
+  ? publicDir
+  : fs.existsSync(frontendDistDir)
+  ? frontendDistDir
+  : null;
+
+if (staticDir) {
+  app.use(express.static(staticDir));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(staticDir, 'index.html'));
+  });
+}
 
 app.use(errorHandler);
 
