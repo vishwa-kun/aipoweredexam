@@ -29,4 +29,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: kaviyakanagaraj/aipowerexam:latest
+          tags: kaviyakanagaraj/aipoweredexam:latest
