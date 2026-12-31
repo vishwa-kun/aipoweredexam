@@ -29,7 +29,7 @@ jobs:
           context: .
           file: ./Dockerfile.backend
           push: true
-          tags: ${{ secrets.desapriya}}/aipoweredexam:backend
+          tags: ${{ secrets.vishwa1177}}/aipoweredexam:backend
 
       - name: Build and Push Frontend Image
         uses: docker/build-push-action@v6
@@ -37,4 +37,4 @@ jobs:
           context: .
           file: ./Dockerfile.frontend
           push: true
-          tags: ${{ secrets.desapriya}}/aipoweredexam:frontend
+          tags: ${{ secrets.vishwa1177}}/aipoweredexam:frontend
